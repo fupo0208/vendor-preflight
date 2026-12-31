@@ -28,18 +28,17 @@
     "THIRD-PARTY-NOTICES.md"
   ],
   "scripts": {
-    "test": "node --test test/*.test.mjs"
-  },
-  "publishConfig": {
-    "access": "public"
+    "test": "node --test test/*.test.mjs",
+    "prepack": "node ../scripts/build-npm-packages.mjs --refuse-source-pack"
   },
   "exports": {
     ".": "./src/checker.mjs",
     "./msa": "./src/msa.mjs",
     "./local-files": "./src/local-files.mjs"
   },
-  "dependencies": {
-    "fflate": "0.8.4",
-    "saxes": "6.0.0"
+  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

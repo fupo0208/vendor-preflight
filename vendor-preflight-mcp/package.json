@@ -28,15 +28,13 @@
     "THIRD-PARTY-NOTICES.md"
   ],
   "scripts": {
-    "test": "node --test test/*.test.mjs"
-  },
-  "publishConfig": {
-    "access": "public"
+    "test": "node --test test/*.test.mjs",
+    "prepack": "node ../scripts/build-npm-packages.mjs --refuse-source-pack"
   },
   "mcpName": "io.github.fupo0208/vendor-preflight-mcp",
-  "dependencies": {
-    "@modelcontextprotocol/server": "2.6.0",
-    "vendor-preflight": "1.0.0",
-    "zod": "4.3.6"
+  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

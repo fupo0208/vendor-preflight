@@ -1,4 +1,4 @@
-import { zipSync, strToU8 } from "fflate";
+import { zipSync, strToU8 } from "../../third-party/fflate/index.mjs";
 const ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
 export const escapeXml = (s) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");

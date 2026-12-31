@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import path from "node:path";
-import { serveStdio } from "@modelcontextprotocol/server/stdio";
-import { createVendorPreflightMcpServer } from "../src/server.mjs";
+import { serveStdio, createVendorPreflightMcpServer } from "../src/server.mjs";
 
 const args = process.argv.slice(2);
 if (args.includes("--help") || args.includes("-h")) {
@@ -24,16 +23,8 @@ if (args.includes("--help") || args.includes("-h")) {
     }
   }
   if (!process.exitCode) {
-    serveStdio(
-      () =>
-        createVendorPreflightMcpServer({
-          allowedRoots: allowedRoots.length ? allowedRoots : [process.cwd()],
-        }),
-      {
-        onerror: () => {
-          process.stderr.write("MCP transport error.\n");
-        },
-      },
-    );
+    await serveStdio(createVendorPreflightMcpServer({
+      allowedRoots: allowedRoots.length ? allowedRoots : [process.cwd()],
+    }));
   }
 }

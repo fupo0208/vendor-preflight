@@ -1,13 +1,35 @@
 {
-  "name": "vendorpreflight-local-tools",
+  "name": "@fupo0208/vendor-preflight",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "workspaces": [
-    "vendor-preflight",
-    "vendor-preflight-mcp"
+  "license": "MIT",
+  "author": "VendorPreflight <support@vendorpreflight.com>",
+  "description": "Local read-only Excel questionnaire CLI and stdio MCP, distributed from GitHub.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fupo0208/vendor-preflight.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "vendor-preflight": "vendor-preflight/bin/vendor-preflight.mjs",
+    "vendor-preflight-mcp": "vendor-preflight-mcp/bin/vendor-preflight-mcp.mjs"
+  },
+  "files": [
+    "vendor-preflight/bin/",
+    "vendor-preflight/src/",
+    "vendor-preflight/LICENSE",
+    "vendor-preflight-mcp/bin/",
+    "vendor-preflight-mcp/src/",
+    "vendor-preflight-mcp/LICENSE",
+    "third-party/",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "scripts": {
-    "test": "npm test --workspaces"
+    "test": "node --test vendor-preflight/test/*.test.mjs vendor-preflight-mcp/test/*.test.mjs"
   }
 }

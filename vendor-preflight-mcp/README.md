@@ -64,5 +64,6 @@ Registry name: `io.github.fupo0208/vendor-preflight-mcp`.
 
 ## License and dependencies
 
-MIT. See `LICENSE` and `THIRD-PARTY-NOTICES.md`. The SDK supplies stdio protocol
-handling; the `vendor-preflight` package supplies the read-only inspector.
+MIT. See `LICENSE` and `THIRD-PARTY-NOTICES.md`. Node.js built-ins provide bounded,
+newline-delimited JSON-RPC stdio handling. The bundled inspector uses readable
+MIT-licensed fflate and xmldom source. No runtime npm dependency is downloaded.

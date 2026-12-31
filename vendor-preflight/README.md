@@ -11,7 +11,8 @@ JSON report** with mode `0600`; existing files cannot be overwritten.
 
 ## Run an audited local checkout
 
-Requires Node.js 22 or later and the pinned dependencies from this repository.
+Requires Node.js 22 or later. The release includes its pinned readable runtime
+dependencies; no compilation or registry dependency installation is needed.
 
 ```sh
 node bin/vendor-preflight.mjs questionnaire.xlsx --json
@@ -134,6 +135,6 @@ creation, style/protection semantics, cross-sheet dropdowns, formula/merge regio
 five-layer locations, resource limits and explicit filesystem confinement.
 
 MIT applies to this package's own code. Runtime dependencies remain under their
-upstream MIT/ISC licenses; see `THIRD-PARTY-NOTICES.md`. No production backend,
+upstream MIT licenses; see `THIRD-PARTY-NOTICES.md`. No production backend,
 billing code, workbook writer, evidence signer or Fact Vault implementation is
 part of this package.

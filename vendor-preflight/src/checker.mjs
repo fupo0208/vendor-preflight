@@ -1,5 +1,5 @@
-import { Unzip, UnzipInflate } from "fflate";
-import { SaxesParser } from "saxes";
+import { Unzip, UnzipInflate } from "../../third-party/fflate/index.mjs";
+import { parseXmlTree } from "./xml-reader.mjs";
 
 export const LIMITS = Object.freeze({
   compressed: 20 * 1048576,
@@ -179,34 +179,9 @@ export function unzipWorkbook(bytes) {
   };
 }
 function xml(source, budget) {
-  if (/<!DOCTYPE|<!ENTITY/i.test(source))
-    fail("XML DTD and entity declarations are unsupported.");
-  const root = { name: "#document", attrs: {}, children: [], parts: [] },
-    stack = [root];
-  const parser = new SaxesParser({ xmlns: true });
-  parser.on("opentag", (tag) => {
-    if (++budget.nodes > LIMITS.xmlNodes || stack.length > 64)
-      fail("XML complexity exceeds the local checker limit.");
-    const attrs = {};
-    for (const a of Object.values(tag.attributes)) attrs[a.name] = a.value;
-    const node = {
-      name: tag.local,
-      namespace: tag.uri,
-      attrs,
-      children: [],
-      parts: [],
-    };
-    stack.at(-1).children.push(node);
-    stack.at(-1).parts.push(node);
-    stack.push(node);
-  });
-  parser.on("text", (value) => stack.at(-1).parts.push(value));
-  parser.on("cdata", (value) => stack.at(-1).parts.push(value));
-  parser.on("closetag", () => stack.pop());
-  parser.on("error", () => fail("The workbook contains malformed XML."));
-  parser.write(source).close();
-  return root;
+  return parseXmlTree(source, budget, LIMITS.xmlNodes);
 }
+
 const text = (node) =>
   node
     ? node.parts.map((p) => (typeof p === "string" ? p : text(p))).join("")
