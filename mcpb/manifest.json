@@ -1,0 +1,60 @@
+{
+  "manifest_version": "0.3",
+  "name": "vendor-preflight-mcp",
+  "display_name": "VendorPreflight",
+  "version": "0.1.0",
+  "description": "Read-only local XLSX questionnaire inspection, hygiene scanning and text MSA comparison.",
+  "long_description": "Inspect selected XLSX questionnaire files and compare explicit notice terms in two UTF-8 text files. The bundled server reads only files within the directory you select and does not edit files, upload data, call models, or fetch runtime dependencies. Your MCP host may send tool results to its model provider; review the host's data settings. Findings are heuristic checks, not compliance certification or legal advice.",
+  "author": {
+    "name": "VendorPreflight"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fupo0208/vendor-preflight"
+  },
+  "documentation": "https://github.com/fupo0208/vendor-preflight/blob/main/vendor-preflight-mcp/README.md",
+  "support": "https://github.com/fupo0208/vendor-preflight/issues",
+  "server": {
+    "type": "node",
+    "entry_point": "runtime/vendor-preflight-mcp/bin/vendor-preflight-mcp.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/runtime/vendor-preflight-mcp/bin/vendor-preflight-mcp.mjs",
+        "--allowed-dir",
+        "${user_config.allowed_directory}"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "inspect_xlsx_questionnaire",
+      "description": "Inspect local XLSX locks, formulas, dropdowns and structural risks without editing."
+    },
+    {
+      "name": "scan_workbook_hygiene_and_leaks",
+      "description": "Find supplied old names in supported workbook cells, hidden sheets, comments and metadata."
+    },
+    {
+      "name": "compare_msa_notice_terms",
+      "description": "Compare explicit notice timing in two selected UTF-8 text documents."
+    }
+  ],
+  "tools_generated": false,
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=22"
+    }
+  },
+  "user_config": {
+    "allowed_directory": {
+      "type": "directory",
+      "title": "Allowed document directory",
+      "description": "Select the directory containing the XLSX or TXT files you want to inspect. No default directory is granted.",
+      "required": true,
+      "multiple": false
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fupo0208/vendor-preflight-mcp",
+  "description": "Read-only local XLSX questionnaire inspection, hygiene scanning and text MSA comparison.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/fupo0208/vendor-preflight",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/fupo0208/vendor-preflight/releases/download/mcp-v0.1.0/vendor-preflight-mcp.mcpb",
+      "version": "0.1.0",
+      "fileSha256": "dbba1a7732a4e4ab53d5cc1f1ac213ad6a3c05056b9d3f04f5d6c2b19e848a51",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
