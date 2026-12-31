@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fupo0208/vendor-preflight-mcp",
+  "description": "Offline read-only XLSX structure, hygiene and text MSA notice checks. No writing or uploads.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/fupo0208/vendor-preflight",
+    "source": "github",
+    "subfolder": "vendor-preflight-mcp"
+  },
+  "websiteUrl": "https://vendorpreflight.com/mcp",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "vendor-preflight-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

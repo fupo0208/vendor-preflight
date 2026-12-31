@@ -1,0 +1,45 @@
+{
+  "name": "vendor-preflight",
+  "version": "1.0.0",
+  "description": "Offline read-only XLSX security questionnaire inspection and local text MSA comparison.",
+  "type": "module",
+  "license": "MIT",
+  "author": "VendorPreflight <support@vendorpreflight.com>",
+  "homepage": "https://vendorpreflight.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fupo0208/vendor-preflight.git",
+    "directory": "vendor-preflight"
+  },
+  "bugs": {
+    "url": "https://github.com/fupo0208/vendor-preflight/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "vendor-preflight": "bin/vendor-preflight.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./src/checker.mjs",
+    "./msa": "./src/msa.mjs",
+    "./local-files": "./src/local-files.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "saxes": "6.0.0"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "vendor-preflight-mcp",
+  "version": "1.0.0",
+  "description": "Local stdio MCP tools for read-only XLSX security questionnaire inspection and text MSA comparison.",
+  "type": "module",
+  "license": "MIT",
+  "author": "VendorPreflight <support@vendorpreflight.com>",
+  "homepage": "https://vendorpreflight.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fupo0208/vendor-preflight.git",
+    "directory": "vendor-preflight-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/fupo0208/vendor-preflight/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "vendor-preflight-mcp": "bin/vendor-preflight-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "mcpName": "io.github.fupo0208/vendor-preflight-mcp",
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "vendor-preflight": "1.0.0",
+    "zod": "4.3.6"
+  }
+}
