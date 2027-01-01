@@ -7,6 +7,10 @@ name: Publish reviewed Python distributions to PyPI
         type: boolean
         default: false
         description: Publish approved 1.0.0 to PyPI
+      reuse_verified_release:
+        type: boolean
+        default: false
+        description: Reuse the pinned 1.0.0 artifact already tested on Linux and macOS
 
 permissions:
   contents: read
@@ -17,7 +21,7 @@ concurrency:
 
 jobs:
   test:
-    if: github.ref == 'refs/heads/main' && github.repository == 'fupo0208/vendor-preflight'
+    if: github.ref == 'refs/heads/main' && github.repository == 'fupo0208/vendor-preflight' && inputs.reuse_verified_release == false
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
@@ -40,7 +44,7 @@ jobs:
 
   build:
     needs: test
-    if: github.ref == 'refs/heads/main' && github.repository == 'fupo0208/vendor-preflight'
+    if: github.ref == 'refs/heads/main' && github.repository == 'fupo0208/vendor-preflight' && inputs.reuse_verified_release == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -132,7 +136,7 @@ jobs:
 
   wheel-smoke:
     needs: build
-    if: github.ref == 'refs/heads/main' && github.repository == 'fupo0208/vendor-preflight'
+    if: github.ref == 'refs/heads/main' && github.repository == 'fupo0208/vendor-preflight' && inputs.reuse_verified_release == false
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
@@ -161,9 +165,73 @@ jobs:
       - name: Exercise installed CLI with public fixtures and socket denials
         run: .wheel-venv/bin/python python/tests/wheel_smoke.py --fixtures python/tests/fixtures
 
+  reuse-verified:
+    if: github.ref == 'refs/heads/main' && github.repository == 'fupo0208/vendor-preflight' && inputs.reuse_verified_release == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm pinned source and successful cross-platform verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git diff --exit-code dc987cb72404ad07c2313709be587452b0f0f700 HEAD -- python/
+          gh api repos/fupo0208/vendor-preflight/actions/runs/53184796511 > checked-run.json
+          gh api repos/fupo0208/vendor-preflight/actions/runs/53184796511/jobs > checked-jobs.json
+          python3 - <<'PYCODE'
+          import json
+          run = json.load(open('checked-run.json'))
+          assert run['conclusion'] == 'success' and run['event'] == 'workflow_dispatch'
+          assert run['head_sha'] == 'dc987cb72404ad07c2313709be587452b0f0f700'
+          assert run['head_repository']['full_name'] == 'fupo0208/vendor-preflight'
+          jobs = {j['name']: j['conclusion'] for j in json.load(open('checked-jobs.json'))['jobs']}
+          expected = ['build'] + [f'{kind} ({os}, {py})' for kind in ['test', 'wheel-smoke'] for os in ['ubuntu-latest', 'macos-latest'] for py in ['3.10', '3.12']]
+          assert all(jobs.get(name) == 'success' for name in expected)
+          PYCODE
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: '18420066057'
+          merge-multiple: true
+          run-id: '53184796511'
+          github-token: ${{ github.token }}
+          repository: fupo0208/vendor-preflight
+          path: release
+      - name: Verify pinned distributions and source modules
+        run: |
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import hashlib, zipfile
+          expected = {
+              'vendor_preflight-1.0.0-py3-none-any.whl': '3ac6cc7c9f0839bab146043d09da9efa23111dc6558d1c9dca98519856873f0f',
+              'vendor_preflight-1.0.0.tar.gz': '2daa4a7ecc7e2b4d14b01f302d156cd538f3debef6426ff01c384a11131680ad',
+          }
+          root = Path('release/distributions')
+          assert {p.name for p in root.iterdir()} == set(expected)
+          for name, digest in expected.items():
+              assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest
+          with zipfile.ZipFile(next(root.glob('*.whl'))) as archive:
+              for source in Path('python/src/vendor_preflight').glob('*.py'):
+                  assert archive.read('vendor_preflight/' + source.name) == source.read_bytes()
+          PYCODE
+          cd release
+          shasum -a 256 -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-distributions
+          path: release/
+          if-no-files-found: error
+          retention-days: 1
+
   publish:
-    needs: [build, wheel-smoke]
-    if: github.ref == 'refs/heads/main' && github.repository == 'fupo0208/vendor-preflight' && inputs.publish == true
+    needs: [build, wheel-smoke, reuse-verified]
+    if: always() && !cancelled() && ((inputs.reuse_verified_release == true && needs.reuse-verified.result == 'success') || (inputs.reuse_verified_release == false && needs.build.result == 'success' && needs.wheel-smoke.result == 'success')) && github.ref == 'refs/heads/main' && github.repository == 'fupo0208/vendor-preflight' && inputs.publish == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
