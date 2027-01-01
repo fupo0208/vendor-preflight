@@ -1,0 +1,127 @@
+{
+  "fixtureLicense": "CC0-1.0",
+  "generatorLicense": "MIT",
+  "syntheticOnly": true,
+  "generatedBy": "node benchmarks/residue/generate.mjs",
+  "cliCommand": [
+    "node",
+    "vendor-preflight/bin/vendor-preflight.mjs",
+    "benchmarks/residue/synthetic-five-layer-residue.xlsx",
+    "--old-name",
+    "Synthetic Former Client",
+    "--sheet",
+    "Questions",
+    "--question-col",
+    "B",
+    "--answer-col",
+    "C",
+    "--first-row",
+    "2",
+    "--last-row",
+    "3",
+    "--json"
+  ],
+  "cliExitCode": 2,
+  "cliCheckedAt": "2027-01-01T16:50:22.742Z",
+  "xlsxSha256BeforeCli": "aef0c582b575cdb6d8b024b4c5ad0c05ebe4b80f34ea56b01e0f3a72b695ccdd",
+  "xlsxSha256AfterCli": "aef0c582b575cdb6d8b024b4c5ad0c05ebe4b80f34ea56b01e0f3a72b695ccdd",
+  "xlsxByteLength": 6735,
+  "zipParts": 16,
+  "allXmlPartsParsed": 16,
+  "fixtureInputUnchanged": true,
+  "demonstratedLayers": 5,
+  "oldNameMatchedLocations": 11,
+  "layers": [
+    {
+      "layer": "1. Hidden / veryHidden worksheet cells",
+      "xmlParts": [
+        "xl/workbook.xml",
+        "xl/worksheets/sheet2.xml",
+        "xl/worksheets/sheet3.xml"
+      ],
+      "xmlConfirmed": true,
+      "expectedLocations": [
+        "HiddenArchive!A1",
+        "VeryHiddenArchive!A1"
+      ],
+      "cliMatchedLocations": [
+        "HiddenArchive!A1",
+        "VeryHiddenArchive!A1"
+      ],
+      "passed": true
+    },
+    {
+      "layer": "2. Classic / threaded comments, authors and persons",
+      "xmlParts": [
+        "xl/comments1.xml",
+        "xl/threadedComments/threadedComment1.xml",
+        "xl/persons/person.xml"
+      ],
+      "xmlConfirmed": true,
+      "expectedLocations": [
+        "xl/comments1.xml!C2",
+        "xl/comments1.xml [comment author]",
+        "xl/threadedComments/threadedComment1.xml!C3",
+        "xl/persons/person.xml [comment person]"
+      ],
+      "cliMatchedLocations": [
+        "xl/comments1.xml!C2",
+        "xl/comments1.xml [comment author]",
+        "xl/threadedComments/threadedComment1.xml!C3",
+        "xl/persons/person.xml [comment person]"
+      ],
+      "passed": true
+    },
+    {
+      "layer": "3. Print headers / footers",
+      "xmlParts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "xmlConfirmed": true,
+      "expectedLocations": [
+        "Questions![oddHeader]",
+        "Questions![oddFooter]"
+      ],
+      "cliMatchedLocations": [
+        "Questions![oddHeader]",
+        "Questions![oddFooter]"
+      ],
+      "passed": true
+    },
+    {
+      "layer": "4. Core document metadata",
+      "xmlParts": [
+        "docProps/core.xml"
+      ],
+      "xmlConfirmed": true,
+      "expectedLocations": [
+        "docProps/core.xml [creator]",
+        "docProps/core.xml [lastModifiedBy]"
+      ],
+      "cliMatchedLocations": [
+        "docProps/core.xml [creator]",
+        "docProps/core.xml [lastModifiedBy]"
+      ],
+      "passed": true
+    },
+    {
+      "layer": "5. Custom document properties",
+      "xmlParts": [
+        "docProps/custom.xml"
+      ],
+      "xmlConfirmed": true,
+      "expectedLocations": [
+        "docProps/custom.xml [custom-property]"
+      ],
+      "cliMatchedLocations": [
+        "docProps/custom.xml [custom-property]"
+      ],
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Literal supplied-name matching; not automatic redaction.",
+    "No image OCR, embedded-object scanning, PDF/DOCX scanning or Office rendering validation.",
+    "Core metadata matching is limited to fields supported by the public checker; this fixture tests creator and lastModifiedBy."
+  ]
+}

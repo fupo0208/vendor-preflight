@@ -1,0 +1,1064 @@
+{
+  "checkedUtc": "2027-01-01T16:55:22.402Z",
+  "sourceFile": "cc0-synthetic-enterprise-questionnaire-before.xlsx",
+  "sourceSha256": "4a5bda57f8f8fde70306d9f843555f91a6c4286e4d81f98b7157715376671156",
+  "sourceLicense": "CC0-1.0",
+  "versions": {
+    "node": "24.18.0",
+    "sheetjs": "0.20.3",
+    "exceljs": "4.4.0"
+  },
+  "method": "Default readFile -> writeFile, no edits; independent Python zipfile + ElementTree comparison of actual OOXML.",
+  "compatibilityReceipt": {
+    "name": "metadata-compatible-x14.xlsx",
+    "derivation": "Remove only dc:rights from docProps/core.xml to isolate the original ExcelJS readFile rejection. All other ZIP entry payloads are preserved. This is not the original public sample.",
+    "originalSha256": "4a5bda57f8f8fde70306d9f843555f91a6c4286e4d81f98b7157715376671156",
+    "derivedSha256": "f6f12fd9a47a906249ef533434d7c19ac057556b3f365d4a5dd496a78f1bbfa4",
+    "changedPart": "docProps/core.xml",
+    "license": "CC0-1.0"
+  },
+  "controlReceipt": {
+    "name": "standard-validation-control.xlsx",
+    "derivation": "Only Security_Controls extLst is replaced by one native inline list validation on C5:C14; all other ZIP entries are preserved.",
+    "originalSha256": "f6f12fd9a47a906249ef533434d7c19ac057556b3f365d4a5dd496a78f1bbfa4",
+    "controlSha256": "2902d409888d18c4f0533680fb01c2d1998f7382bd589c62d1060ee011e00ad9",
+    "changedPart": "xl/worksheets/sheet2.xml"
+  },
+  "trials": [
+    {
+      "fixture": "published-x14",
+      "library": "sheetjs",
+      "version": "0.20.3",
+      "completed": true,
+      "xmlEvidenceFile": "published-x14-sheetjs.xml-diff.txt",
+      "summary": {
+        "sheetCountBefore": 3,
+        "sheetCountAfter": 3,
+        "sheetsWithSha512ProtectionXmlBefore": 3,
+        "sheetsWithSha512ProtectionXmlAfter": 0,
+        "exactProtectionRecordsPreserved": 0,
+        "exactSha512XmlAttributesPreserved": 0,
+        "standardDropdownsBefore": 0,
+        "standardDropdownsAfter": 0,
+        "x14DropdownsBefore": 1,
+        "x14DropdownsAfter": 0,
+        "chartPartsBefore": 1,
+        "chartPartsAfter": 0,
+        "countifFormulasBefore": 3,
+        "countifFormulasAfter": 3,
+        "exactCountifFormulasPreserved": true,
+        "standardDropdownSemanticsPreserved": null,
+        "x14DropdownSemanticsPreserved": false
+      },
+      "input": {
+        "sha256": "4a5bda57f8f8fde70306d9f843555f91a6c4286e4d81f98b7157715376671156",
+        "sheets": {
+          "Summary_Scorecard": {
+            "part": "xl/worksheets/sheet1.xml",
+            "partSha256": "b688b499de8348a59c07444c6d1f782e4b7a17f4fee450ea88284ad40dd065ce",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "cc3d6a4466ab7be6a6867663cc83818abd34c3f373d3903c8016d1decfdc59f5",
+            "sha512AttributeFingerprint": "89e3760faf947d77f5ba74391bef33c513384877d4aa3f37aa336e7116333715",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {
+              "B3": "ROWS(Security_Controls!C5:C14)",
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")",
+              "B7": "COUNTBLANK(Security_Controls!C5:C14)",
+              "B8": "COUNTA(Security_Controls!C5:C14)"
+            },
+            "countif": {
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+            },
+            "drawingReferences": [
+              "rIdDrawing1"
+            ]
+          },
+          "Security_Controls": {
+            "part": "xl/worksheets/sheet2.xml",
+            "partSha256": "61110e0cc2d6ea47957a449d98283e2f9092b5846b76f2dd2a8ced82a16f5f57",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "76370a167583a61e40b1337f4dd678981f0229e340bb3cf604c070ae237f9487",
+            "sha512AttributeFingerprint": "90110385de92e5e626cea96fe71f7c0138786d4f05084f2207dbba573b15120a",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": [
+                {
+                  "type": "list",
+                  "sqref": "C5:C14",
+                  "formula1": "'Dropdown_Lists'!$A$2:$A$4"
+                }
+              ]
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          },
+          "Dropdown_Lists": {
+            "part": "xl/worksheets/sheet3.xml",
+            "partSha256": "f0fad629427fe55bc374b9ebe3c752665df9ad417356a087d38e6ab1e0b0bc84",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "67f9b3b0c429a7d1991a3bc248277f031672366eafe8deba240508b453077aa7",
+            "sha512AttributeFingerprint": "29712cac38f90b8792893c8e0e674b4120ff83318cc8fdec6e87853765a13ac2",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          }
+        },
+        "chartParts": {
+          "xl/charts/chart1.xml": "ea57645bf955eca54079b8a4814e3aa5d7b30f648767944378565459ab4bcbad"
+        },
+        "drawingParts": {
+          "xl/drawings/drawing1.xml": "ac0f961d5734e7c52190e37804788d901848ef66a9150ed02a8601bb0927a45d"
+        },
+        "partCount": 13
+      },
+      "output": {
+        "sha256": "c288a093d9e9d02f1f7a032bed9fd81a6fb76fe3758bd930959a31f42d95445b",
+        "sheets": {
+          "Summary_Scorecard": {
+            "part": "xl/worksheets/sheet1.xml",
+            "partSha256": "bdcd4de0db00fef5e8b0ea47bb08ca42a62d24934751fff21754b0aa85e60192",
+            "protection": null,
+            "protectionFingerprint": null,
+            "sha512AttributeFingerprint": null,
+            "hasHashValue": false,
+            "hasSaltValue": false,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {
+              "B3": "ROWS(Security_Controls!C5:C14)",
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")",
+              "B7": "COUNTBLANK(Security_Controls!C5:C14)",
+              "B8": "COUNTA(Security_Controls!C5:C14)"
+            },
+            "countif": {
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+            },
+            "drawingReferences": []
+          },
+          "Security_Controls": {
+            "part": "xl/worksheets/sheet2.xml",
+            "partSha256": "ad67bbc717fc30189f59c218c9d84fbd83b298fd45b9a961c2865ab5cf5b44de",
+            "protection": null,
+            "protectionFingerprint": null,
+            "sha512AttributeFingerprint": null,
+            "hasHashValue": false,
+            "hasSaltValue": false,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          },
+          "Dropdown_Lists": {
+            "part": "xl/worksheets/sheet3.xml",
+            "partSha256": "8690f9b1eb1605c9f75e533535c633c417dba2a2c114157ba1af0feef3bd0853",
+            "protection": null,
+            "protectionFingerprint": null,
+            "sha512AttributeFingerprint": null,
+            "hasHashValue": false,
+            "hasSaltValue": false,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          }
+        },
+        "chartParts": {},
+        "drawingParts": {},
+        "partCount": 12
+      }
+    },
+    {
+      "fixture": "published-x14",
+      "library": "exceljs",
+      "version": "4.4.0",
+      "completed": false,
+      "failurePhase": "readFile",
+      "error": "Unexpected xml node in parseOpen: {\"name\":\"dc:rights\",\"attributes\":{},\"isSelfClosing\":false}"
+    },
+    {
+      "fixture": "metadata-compatible-x14",
+      "library": "sheetjs",
+      "version": "0.20.3",
+      "completed": true,
+      "xmlEvidenceFile": "metadata-compatible-x14-sheetjs.xml-diff.txt",
+      "summary": {
+        "sheetCountBefore": 3,
+        "sheetCountAfter": 3,
+        "sheetsWithSha512ProtectionXmlBefore": 3,
+        "sheetsWithSha512ProtectionXmlAfter": 0,
+        "exactProtectionRecordsPreserved": 0,
+        "exactSha512XmlAttributesPreserved": 0,
+        "standardDropdownsBefore": 0,
+        "standardDropdownsAfter": 0,
+        "x14DropdownsBefore": 1,
+        "x14DropdownsAfter": 0,
+        "chartPartsBefore": 1,
+        "chartPartsAfter": 0,
+        "countifFormulasBefore": 3,
+        "countifFormulasAfter": 3,
+        "exactCountifFormulasPreserved": true,
+        "standardDropdownSemanticsPreserved": null,
+        "x14DropdownSemanticsPreserved": false
+      },
+      "input": {
+        "sha256": "f6f12fd9a47a906249ef533434d7c19ac057556b3f365d4a5dd496a78f1bbfa4",
+        "sheets": {
+          "Summary_Scorecard": {
+            "part": "xl/worksheets/sheet1.xml",
+            "partSha256": "b688b499de8348a59c07444c6d1f782e4b7a17f4fee450ea88284ad40dd065ce",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "cc3d6a4466ab7be6a6867663cc83818abd34c3f373d3903c8016d1decfdc59f5",
+            "sha512AttributeFingerprint": "89e3760faf947d77f5ba74391bef33c513384877d4aa3f37aa336e7116333715",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {
+              "B3": "ROWS(Security_Controls!C5:C14)",
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")",
+              "B7": "COUNTBLANK(Security_Controls!C5:C14)",
+              "B8": "COUNTA(Security_Controls!C5:C14)"
+            },
+            "countif": {
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+            },
+            "drawingReferences": [
+              "rIdDrawing1"
+            ]
+          },
+          "Security_Controls": {
+            "part": "xl/worksheets/sheet2.xml",
+            "partSha256": "61110e0cc2d6ea47957a449d98283e2f9092b5846b76f2dd2a8ced82a16f5f57",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "76370a167583a61e40b1337f4dd678981f0229e340bb3cf604c070ae237f9487",
+            "sha512AttributeFingerprint": "90110385de92e5e626cea96fe71f7c0138786d4f05084f2207dbba573b15120a",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": [
+                {
+                  "type": "list",
+                  "sqref": "C5:C14",
+                  "formula1": "'Dropdown_Lists'!$A$2:$A$4"
+                }
+              ]
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          },
+          "Dropdown_Lists": {
+            "part": "xl/worksheets/sheet3.xml",
+            "partSha256": "f0fad629427fe55bc374b9ebe3c752665df9ad417356a087d38e6ab1e0b0bc84",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "67f9b3b0c429a7d1991a3bc248277f031672366eafe8deba240508b453077aa7",
+            "sha512AttributeFingerprint": "29712cac38f90b8792893c8e0e674b4120ff83318cc8fdec6e87853765a13ac2",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          }
+        },
+        "chartParts": {
+          "xl/charts/chart1.xml": "ea57645bf955eca54079b8a4814e3aa5d7b30f648767944378565459ab4bcbad"
+        },
+        "drawingParts": {
+          "xl/drawings/drawing1.xml": "ac0f961d5734e7c52190e37804788d901848ef66a9150ed02a8601bb0927a45d"
+        },
+        "partCount": 13
+      },
+      "output": {
+        "sha256": "c288a093d9e9d02f1f7a032bed9fd81a6fb76fe3758bd930959a31f42d95445b",
+        "sheets": {
+          "Summary_Scorecard": {
+            "part": "xl/worksheets/sheet1.xml",
+            "partSha256": "bdcd4de0db00fef5e8b0ea47bb08ca42a62d24934751fff21754b0aa85e60192",
+            "protection": null,
+            "protectionFingerprint": null,
+            "sha512AttributeFingerprint": null,
+            "hasHashValue": false,
+            "hasSaltValue": false,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {
+              "B3": "ROWS(Security_Controls!C5:C14)",
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")",
+              "B7": "COUNTBLANK(Security_Controls!C5:C14)",
+              "B8": "COUNTA(Security_Controls!C5:C14)"
+            },
+            "countif": {
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+            },
+            "drawingReferences": []
+          },
+          "Security_Controls": {
+            "part": "xl/worksheets/sheet2.xml",
+            "partSha256": "ad67bbc717fc30189f59c218c9d84fbd83b298fd45b9a961c2865ab5cf5b44de",
+            "protection": null,
+            "protectionFingerprint": null,
+            "sha512AttributeFingerprint": null,
+            "hasHashValue": false,
+            "hasSaltValue": false,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          },
+          "Dropdown_Lists": {
+            "part": "xl/worksheets/sheet3.xml",
+            "partSha256": "8690f9b1eb1605c9f75e533535c633c417dba2a2c114157ba1af0feef3bd0853",
+            "protection": null,
+            "protectionFingerprint": null,
+            "sha512AttributeFingerprint": null,
+            "hasHashValue": false,
+            "hasSaltValue": false,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          }
+        },
+        "chartParts": {},
+        "drawingParts": {},
+        "partCount": 12
+      }
+    },
+    {
+      "fixture": "metadata-compatible-x14",
+      "library": "exceljs",
+      "version": "4.4.0",
+      "completed": true,
+      "xmlEvidenceFile": "metadata-compatible-x14-exceljs.xml-diff.txt",
+      "summary": {
+        "sheetCountBefore": 3,
+        "sheetCountAfter": 3,
+        "sheetsWithSha512ProtectionXmlBefore": 3,
+        "sheetsWithSha512ProtectionXmlAfter": 3,
+        "exactProtectionRecordsPreserved": 3,
+        "exactSha512XmlAttributesPreserved": 3,
+        "standardDropdownsBefore": 0,
+        "standardDropdownsAfter": 0,
+        "x14DropdownsBefore": 1,
+        "x14DropdownsAfter": 0,
+        "chartPartsBefore": 1,
+        "chartPartsAfter": 0,
+        "countifFormulasBefore": 3,
+        "countifFormulasAfter": 3,
+        "exactCountifFormulasPreserved": true,
+        "standardDropdownSemanticsPreserved": null,
+        "x14DropdownSemanticsPreserved": false
+      },
+      "input": {
+        "sha256": "f6f12fd9a47a906249ef533434d7c19ac057556b3f365d4a5dd496a78f1bbfa4",
+        "sheets": {
+          "Summary_Scorecard": {
+            "part": "xl/worksheets/sheet1.xml",
+            "partSha256": "b688b499de8348a59c07444c6d1f782e4b7a17f4fee450ea88284ad40dd065ce",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "cc3d6a4466ab7be6a6867663cc83818abd34c3f373d3903c8016d1decfdc59f5",
+            "sha512AttributeFingerprint": "89e3760faf947d77f5ba74391bef33c513384877d4aa3f37aa336e7116333715",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {
+              "B3": "ROWS(Security_Controls!C5:C14)",
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")",
+              "B7": "COUNTBLANK(Security_Controls!C5:C14)",
+              "B8": "COUNTA(Security_Controls!C5:C14)"
+            },
+            "countif": {
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+            },
+            "drawingReferences": [
+              "rIdDrawing1"
+            ]
+          },
+          "Security_Controls": {
+            "part": "xl/worksheets/sheet2.xml",
+            "partSha256": "61110e0cc2d6ea47957a449d98283e2f9092b5846b76f2dd2a8ced82a16f5f57",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "76370a167583a61e40b1337f4dd678981f0229e340bb3cf604c070ae237f9487",
+            "sha512AttributeFingerprint": "90110385de92e5e626cea96fe71f7c0138786d4f05084f2207dbba573b15120a",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": [
+                {
+                  "type": "list",
+                  "sqref": "C5:C14",
+                  "formula1": "'Dropdown_Lists'!$A$2:$A$4"
+                }
+              ]
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          },
+          "Dropdown_Lists": {
+            "part": "xl/worksheets/sheet3.xml",
+            "partSha256": "f0fad629427fe55bc374b9ebe3c752665df9ad417356a087d38e6ab1e0b0bc84",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "67f9b3b0c429a7d1991a3bc248277f031672366eafe8deba240508b453077aa7",
+            "sha512AttributeFingerprint": "29712cac38f90b8792893c8e0e674b4120ff83318cc8fdec6e87853765a13ac2",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          }
+        },
+        "chartParts": {
+          "xl/charts/chart1.xml": "ea57645bf955eca54079b8a4814e3aa5d7b30f648767944378565459ab4bcbad"
+        },
+        "drawingParts": {
+          "xl/drawings/drawing1.xml": "ac0f961d5734e7c52190e37804788d901848ef66a9150ed02a8601bb0927a45d"
+        },
+        "partCount": 13
+      },
+      "output": {
+        "sha256": "c08bb1d0908524d559c2721b69c927124e5a50c0a94744a375cfe878df952222",
+        "sheets": {
+          "Summary_Scorecard": {
+            "part": "xl/worksheets/sheet1.xml",
+            "partSha256": "cc525aab8952ed5d4a274b9a9785c8ced53eff6ef8f7af4d3a822d95d897ee47",
+            "protection": {
+              "sheet": "1",
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "cc3d6a4466ab7be6a6867663cc83818abd34c3f373d3903c8016d1decfdc59f5",
+            "sha512AttributeFingerprint": "89e3760faf947d77f5ba74391bef33c513384877d4aa3f37aa336e7116333715",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {
+              "B3": "ROWS(Security_Controls!C5:C14)",
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")",
+              "B7": "COUNTBLANK(Security_Controls!C5:C14)",
+              "B8": "COUNTA(Security_Controls!C5:C14)"
+            },
+            "countif": {
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+            },
+            "drawingReferences": []
+          },
+          "Security_Controls": {
+            "part": "xl/worksheets/sheet2.xml",
+            "partSha256": "af2d7bb04cbf7c3decc95e5da91b65984e25c4d2aa8a851e0b94b8ccea57f0a1",
+            "protection": {
+              "sheet": "1",
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "76370a167583a61e40b1337f4dd678981f0229e340bb3cf604c070ae237f9487",
+            "sha512AttributeFingerprint": "90110385de92e5e626cea96fe71f7c0138786d4f05084f2207dbba573b15120a",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          },
+          "Dropdown_Lists": {
+            "part": "xl/worksheets/sheet3.xml",
+            "partSha256": "bf89799f338563b3cbdec0dc5e0b9d7c694690c064279b927a1297faf7ec2d1a",
+            "protection": {
+              "sheet": "1",
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "67f9b3b0c429a7d1991a3bc248277f031672366eafe8deba240508b453077aa7",
+            "sha512AttributeFingerprint": "29712cac38f90b8792893c8e0e674b4120ff83318cc8fdec6e87853765a13ac2",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          }
+        },
+        "chartParts": {},
+        "drawingParts": {},
+        "partCount": 16
+      }
+    },
+    {
+      "fixture": "standard-control",
+      "library": "sheetjs",
+      "version": "0.20.3",
+      "completed": true,
+      "xmlEvidenceFile": "standard-control-sheetjs.xml-diff.txt",
+      "summary": {
+        "sheetCountBefore": 3,
+        "sheetCountAfter": 3,
+        "sheetsWithSha512ProtectionXmlBefore": 3,
+        "sheetsWithSha512ProtectionXmlAfter": 0,
+        "exactProtectionRecordsPreserved": 0,
+        "exactSha512XmlAttributesPreserved": 0,
+        "standardDropdownsBefore": 1,
+        "standardDropdownsAfter": 0,
+        "x14DropdownsBefore": 0,
+        "x14DropdownsAfter": 0,
+        "chartPartsBefore": 1,
+        "chartPartsAfter": 0,
+        "countifFormulasBefore": 3,
+        "countifFormulasAfter": 3,
+        "exactCountifFormulasPreserved": true,
+        "standardDropdownSemanticsPreserved": false,
+        "x14DropdownSemanticsPreserved": null
+      },
+      "input": {
+        "sha256": "2902d409888d18c4f0533680fb01c2d1998f7382bd589c62d1060ee011e00ad9",
+        "sheets": {
+          "Summary_Scorecard": {
+            "part": "xl/worksheets/sheet1.xml",
+            "partSha256": "b688b499de8348a59c07444c6d1f782e4b7a17f4fee450ea88284ad40dd065ce",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "cc3d6a4466ab7be6a6867663cc83818abd34c3f373d3903c8016d1decfdc59f5",
+            "sha512AttributeFingerprint": "89e3760faf947d77f5ba74391bef33c513384877d4aa3f37aa336e7116333715",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {
+              "B3": "ROWS(Security_Controls!C5:C14)",
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")",
+              "B7": "COUNTBLANK(Security_Controls!C5:C14)",
+              "B8": "COUNTA(Security_Controls!C5:C14)"
+            },
+            "countif": {
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+            },
+            "drawingReferences": [
+              "rIdDrawing1"
+            ]
+          },
+          "Security_Controls": {
+            "part": "xl/worksheets/sheet2.xml",
+            "partSha256": "60a51091391d4f09bb1f87c0304b9ce2980b0b49b0d01d4be777f95fb2e13079",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "76370a167583a61e40b1337f4dd678981f0229e340bb3cf604c070ae237f9487",
+            "sha512AttributeFingerprint": "90110385de92e5e626cea96fe71f7c0138786d4f05084f2207dbba573b15120a",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [
+                {
+                  "type": "list",
+                  "sqref": "C5:C14",
+                  "formula1": "\"Yes,No,Not Applicable\""
+                }
+              ],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          },
+          "Dropdown_Lists": {
+            "part": "xl/worksheets/sheet3.xml",
+            "partSha256": "f0fad629427fe55bc374b9ebe3c752665df9ad417356a087d38e6ab1e0b0bc84",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "67f9b3b0c429a7d1991a3bc248277f031672366eafe8deba240508b453077aa7",
+            "sha512AttributeFingerprint": "29712cac38f90b8792893c8e0e674b4120ff83318cc8fdec6e87853765a13ac2",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          }
+        },
+        "chartParts": {
+          "xl/charts/chart1.xml": "ea57645bf955eca54079b8a4814e3aa5d7b30f648767944378565459ab4bcbad"
+        },
+        "drawingParts": {
+          "xl/drawings/drawing1.xml": "ac0f961d5734e7c52190e37804788d901848ef66a9150ed02a8601bb0927a45d"
+        },
+        "partCount": 13
+      },
+      "output": {
+        "sha256": "c288a093d9e9d02f1f7a032bed9fd81a6fb76fe3758bd930959a31f42d95445b",
+        "sheets": {
+          "Summary_Scorecard": {
+            "part": "xl/worksheets/sheet1.xml",
+            "partSha256": "bdcd4de0db00fef5e8b0ea47bb08ca42a62d24934751fff21754b0aa85e60192",
+            "protection": null,
+            "protectionFingerprint": null,
+            "sha512AttributeFingerprint": null,
+            "hasHashValue": false,
+            "hasSaltValue": false,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {
+              "B3": "ROWS(Security_Controls!C5:C14)",
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")",
+              "B7": "COUNTBLANK(Security_Controls!C5:C14)",
+              "B8": "COUNTA(Security_Controls!C5:C14)"
+            },
+            "countif": {
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+            },
+            "drawingReferences": []
+          },
+          "Security_Controls": {
+            "part": "xl/worksheets/sheet2.xml",
+            "partSha256": "ad67bbc717fc30189f59c218c9d84fbd83b298fd45b9a961c2865ab5cf5b44de",
+            "protection": null,
+            "protectionFingerprint": null,
+            "sha512AttributeFingerprint": null,
+            "hasHashValue": false,
+            "hasSaltValue": false,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          },
+          "Dropdown_Lists": {
+            "part": "xl/worksheets/sheet3.xml",
+            "partSha256": "8690f9b1eb1605c9f75e533535c633c417dba2a2c114157ba1af0feef3bd0853",
+            "protection": null,
+            "protectionFingerprint": null,
+            "sha512AttributeFingerprint": null,
+            "hasHashValue": false,
+            "hasSaltValue": false,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          }
+        },
+        "chartParts": {},
+        "drawingParts": {},
+        "partCount": 12
+      }
+    },
+    {
+      "fixture": "standard-control",
+      "library": "exceljs",
+      "version": "4.4.0",
+      "completed": true,
+      "xmlEvidenceFile": "standard-control-exceljs.xml-diff.txt",
+      "summary": {
+        "sheetCountBefore": 3,
+        "sheetCountAfter": 3,
+        "sheetsWithSha512ProtectionXmlBefore": 3,
+        "sheetsWithSha512ProtectionXmlAfter": 3,
+        "exactProtectionRecordsPreserved": 3,
+        "exactSha512XmlAttributesPreserved": 3,
+        "standardDropdownsBefore": 1,
+        "standardDropdownsAfter": 2,
+        "x14DropdownsBefore": 0,
+        "x14DropdownsAfter": 0,
+        "chartPartsBefore": 1,
+        "chartPartsAfter": 0,
+        "countifFormulasBefore": 3,
+        "countifFormulasAfter": 3,
+        "exactCountifFormulasPreserved": true,
+        "standardDropdownSemanticsPreserved": true,
+        "x14DropdownSemanticsPreserved": null
+      },
+      "input": {
+        "sha256": "2902d409888d18c4f0533680fb01c2d1998f7382bd589c62d1060ee011e00ad9",
+        "sheets": {
+          "Summary_Scorecard": {
+            "part": "xl/worksheets/sheet1.xml",
+            "partSha256": "b688b499de8348a59c07444c6d1f782e4b7a17f4fee450ea88284ad40dd065ce",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "cc3d6a4466ab7be6a6867663cc83818abd34c3f373d3903c8016d1decfdc59f5",
+            "sha512AttributeFingerprint": "89e3760faf947d77f5ba74391bef33c513384877d4aa3f37aa336e7116333715",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {
+              "B3": "ROWS(Security_Controls!C5:C14)",
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")",
+              "B7": "COUNTBLANK(Security_Controls!C5:C14)",
+              "B8": "COUNTA(Security_Controls!C5:C14)"
+            },
+            "countif": {
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+            },
+            "drawingReferences": [
+              "rIdDrawing1"
+            ]
+          },
+          "Security_Controls": {
+            "part": "xl/worksheets/sheet2.xml",
+            "partSha256": "60a51091391d4f09bb1f87c0304b9ce2980b0b49b0d01d4be777f95fb2e13079",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "76370a167583a61e40b1337f4dd678981f0229e340bb3cf604c070ae237f9487",
+            "sha512AttributeFingerprint": "90110385de92e5e626cea96fe71f7c0138786d4f05084f2207dbba573b15120a",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [
+                {
+                  "type": "list",
+                  "sqref": "C5:C14",
+                  "formula1": "\"Yes,No,Not Applicable\""
+                }
+              ],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          },
+          "Dropdown_Lists": {
+            "part": "xl/worksheets/sheet3.xml",
+            "partSha256": "f0fad629427fe55bc374b9ebe3c752665df9ad417356a087d38e6ab1e0b0bc84",
+            "protection": {
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "sheet": "1",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "67f9b3b0c429a7d1991a3bc248277f031672366eafe8deba240508b453077aa7",
+            "sha512AttributeFingerprint": "29712cac38f90b8792893c8e0e674b4120ff83318cc8fdec6e87853765a13ac2",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          }
+        },
+        "chartParts": {
+          "xl/charts/chart1.xml": "ea57645bf955eca54079b8a4814e3aa5d7b30f648767944378565459ab4bcbad"
+        },
+        "drawingParts": {
+          "xl/drawings/drawing1.xml": "ac0f961d5734e7c52190e37804788d901848ef66a9150ed02a8601bb0927a45d"
+        },
+        "partCount": 13
+      },
+      "output": {
+        "sha256": "b6b1722d6fc1f774af481bb9c3bec34f7ea75e4318cb28c699e7aca9d8aad7b9",
+        "sheets": {
+          "Summary_Scorecard": {
+            "part": "xl/worksheets/sheet1.xml",
+            "partSha256": "cc525aab8952ed5d4a274b9a9785c8ced53eff6ef8f7af4d3a822d95d897ee47",
+            "protection": {
+              "sheet": "1",
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "cc3d6a4466ab7be6a6867663cc83818abd34c3f373d3903c8016d1decfdc59f5",
+            "sha512AttributeFingerprint": "89e3760faf947d77f5ba74391bef33c513384877d4aa3f37aa336e7116333715",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {
+              "B3": "ROWS(Security_Controls!C5:C14)",
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")",
+              "B7": "COUNTBLANK(Security_Controls!C5:C14)",
+              "B8": "COUNTA(Security_Controls!C5:C14)"
+            },
+            "countif": {
+              "B4": "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+              "B5": "COUNTIF(Security_Controls!C5:C14,\"No\")",
+              "B6": "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+            },
+            "drawingReferences": []
+          },
+          "Security_Controls": {
+            "part": "xl/worksheets/sheet2.xml",
+            "partSha256": "6e6837b6a8f4cb7231564dadfd053f32372367a6b5c081a521856afa838dcc82",
+            "protection": {
+              "sheet": "1",
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "76370a167583a61e40b1337f4dd678981f0229e340bb3cf604c070ae237f9487",
+            "sha512AttributeFingerprint": "90110385de92e5e626cea96fe71f7c0138786d4f05084f2207dbba573b15120a",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [
+                {
+                  "type": "list",
+                  "sqref": "C10:C14",
+                  "formula1": "\"Yes,No,Not Applicable\""
+                },
+                {
+                  "type": "list",
+                  "sqref": "C5:C14",
+                  "formula1": "\"Yes,No,Not Applicable\""
+                }
+              ],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          },
+          "Dropdown_Lists": {
+            "part": "xl/worksheets/sheet3.xml",
+            "partSha256": "bf89799f338563b3cbdec0dc5e0b9d7c694690c064279b927a1297faf7ec2d1a",
+            "protection": {
+              "sheet": "1",
+              "algorithmName": "SHA-512",
+              "spinCount": "100000",
+              "objects": "1",
+              "scenarios": "1"
+            },
+            "protectionFingerprint": "67f9b3b0c429a7d1991a3bc248277f031672366eafe8deba240508b453077aa7",
+            "sha512AttributeFingerprint": "29712cac38f90b8792893c8e0e674b4120ff83318cc8fdec6e87853765a13ac2",
+            "hasHashValue": true,
+            "hasSaltValue": true,
+            "hasLegacyPassword": false,
+            "validations": {
+              "standard": [],
+              "x14": []
+            },
+            "formulas": {},
+            "countif": {},
+            "drawingReferences": []
+          }
+        },
+        "chartParts": {},
+        "drawingParts": {},
+        "partCount": 16
+      }
+    }
+  ]
+}

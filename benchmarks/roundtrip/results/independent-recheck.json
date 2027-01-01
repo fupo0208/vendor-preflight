@@ -1,0 +1,209 @@
+{
+  "passed": true,
+  "method": "Independent Python zipfile + minidom namespace counts and exact derivative ZIP-entry comparison; no JS library object models.",
+  "sourceSha256": "4a5bda57f8f8fde70306d9f843555f91a6c4286e4d81f98b7157715376671156",
+  "derivativeChangedParts": {
+    "metadata-compatible-x14": [
+      "docProps/core.xml"
+    ],
+    "standard-control": [
+      "xl/worksheets/sheet2.xml"
+    ]
+  },
+  "checks": [
+    {
+      "fixture": "published-x14",
+      "library": "sheetjs",
+      "before": {
+        "sha512ProtectionXmlCount": 3,
+        "standardRuleCount": 0,
+        "standardCoveredCells": [],
+        "x14RuleCount": 1,
+        "chartPartCount": 1,
+        "countifFormulaCount": 3,
+        "countifFormulas": [
+          "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+          "COUNTIF(Security_Controls!C5:C14,\"No\")",
+          "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+        ]
+      },
+      "after": {
+        "sha512ProtectionXmlCount": 0,
+        "standardRuleCount": 0,
+        "standardCoveredCells": [],
+        "x14RuleCount": 0,
+        "chartPartCount": 0,
+        "countifFormulaCount": 3,
+        "countifFormulas": [
+          "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+          "COUNTIF(Security_Controls!C5:C14,\"No\")",
+          "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+        ]
+      },
+      "recordedCountsMatchIndependentXml": true
+    },
+    {
+      "fixture": "published-x14",
+      "library": "exceljs",
+      "noOutput": true,
+      "recordedReadError": "Unexpected xml node in parseOpen: {\"name\":\"dc:rights\",\"attributes\":{},\"isSelfClosing\":false}"
+    },
+    {
+      "fixture": "metadata-compatible-x14",
+      "library": "sheetjs",
+      "before": {
+        "sha512ProtectionXmlCount": 3,
+        "standardRuleCount": 0,
+        "standardCoveredCells": [],
+        "x14RuleCount": 1,
+        "chartPartCount": 1,
+        "countifFormulaCount": 3,
+        "countifFormulas": [
+          "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+          "COUNTIF(Security_Controls!C5:C14,\"No\")",
+          "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+        ]
+      },
+      "after": {
+        "sha512ProtectionXmlCount": 0,
+        "standardRuleCount": 0,
+        "standardCoveredCells": [],
+        "x14RuleCount": 0,
+        "chartPartCount": 0,
+        "countifFormulaCount": 3,
+        "countifFormulas": [
+          "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+          "COUNTIF(Security_Controls!C5:C14,\"No\")",
+          "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+        ]
+      },
+      "recordedCountsMatchIndependentXml": true
+    },
+    {
+      "fixture": "metadata-compatible-x14",
+      "library": "exceljs",
+      "before": {
+        "sha512ProtectionXmlCount": 3,
+        "standardRuleCount": 0,
+        "standardCoveredCells": [],
+        "x14RuleCount": 1,
+        "chartPartCount": 1,
+        "countifFormulaCount": 3,
+        "countifFormulas": [
+          "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+          "COUNTIF(Security_Controls!C5:C14,\"No\")",
+          "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+        ]
+      },
+      "after": {
+        "sha512ProtectionXmlCount": 3,
+        "standardRuleCount": 0,
+        "standardCoveredCells": [],
+        "x14RuleCount": 0,
+        "chartPartCount": 0,
+        "countifFormulaCount": 3,
+        "countifFormulas": [
+          "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+          "COUNTIF(Security_Controls!C5:C14,\"No\")",
+          "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+        ]
+      },
+      "recordedCountsMatchIndependentXml": true
+    },
+    {
+      "fixture": "standard-control",
+      "library": "sheetjs",
+      "before": {
+        "sha512ProtectionXmlCount": 3,
+        "standardRuleCount": 1,
+        "standardCoveredCells": [
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9"
+        ],
+        "x14RuleCount": 0,
+        "chartPartCount": 1,
+        "countifFormulaCount": 3,
+        "countifFormulas": [
+          "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+          "COUNTIF(Security_Controls!C5:C14,\"No\")",
+          "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+        ]
+      },
+      "after": {
+        "sha512ProtectionXmlCount": 0,
+        "standardRuleCount": 0,
+        "standardCoveredCells": [],
+        "x14RuleCount": 0,
+        "chartPartCount": 0,
+        "countifFormulaCount": 3,
+        "countifFormulas": [
+          "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+          "COUNTIF(Security_Controls!C5:C14,\"No\")",
+          "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+        ]
+      },
+      "recordedCountsMatchIndependentXml": true
+    },
+    {
+      "fixture": "standard-control",
+      "library": "exceljs",
+      "before": {
+        "sha512ProtectionXmlCount": 3,
+        "standardRuleCount": 1,
+        "standardCoveredCells": [
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9"
+        ],
+        "x14RuleCount": 0,
+        "chartPartCount": 1,
+        "countifFormulaCount": 3,
+        "countifFormulas": [
+          "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+          "COUNTIF(Security_Controls!C5:C14,\"No\")",
+          "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+        ]
+      },
+      "after": {
+        "sha512ProtectionXmlCount": 3,
+        "standardRuleCount": 2,
+        "standardCoveredCells": [
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9"
+        ],
+        "x14RuleCount": 0,
+        "chartPartCount": 0,
+        "countifFormulaCount": 3,
+        "countifFormulas": [
+          "COUNTIF(Security_Controls!C5:C14,\"Yes\")",
+          "COUNTIF(Security_Controls!C5:C14,\"No\")",
+          "COUNTIF(Security_Controls!C5:C14,\"Not Applicable\")"
+        ]
+      },
+      "recordedCountsMatchIndependentXml": true
+    }
+  ]
+}

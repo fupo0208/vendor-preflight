@@ -1,0 +1,31 @@
+{
+  "verifiedAt": "2027-01-01",
+  "deployedCommit": "1fe475d752d10f1d2dcf9778c9cde8dd7441808b",
+  "synthetic": true,
+  "samples": [
+    {
+      "file": "cc0-synthetic-controlled-bilingual-report-after.docx",
+      "url": "https://vendorpreflight.com/assets/samples/cc0-synthetic-controlled-bilingual-report-after.docx",
+      "sha256": "56a6efda269baf35f01532b2adb62ce223664771d2e58b5e5ed2c4968b2e5558",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "cc0-synthetic-controlled-bilingual-report-before.docx",
+      "url": "https://vendorpreflight.com/assets/samples/cc0-synthetic-controlled-bilingual-report-before.docx",
+      "sha256": "4c4af955c319da8615df18b9695a41e70ad6b32415cd7e950c9363f22d90a800",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "cc0-synthetic-enterprise-questionnaire-after.xlsx",
+      "url": "https://vendorpreflight.com/assets/samples/cc0-synthetic-enterprise-questionnaire-after.xlsx",
+      "sha256": "7b38a7bc72a21d530f992e7865d4efb98732791fe51fc0bb427215f5f768c5e7",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "cc0-synthetic-enterprise-questionnaire-before.xlsx",
+      "url": "https://vendorpreflight.com/assets/samples/cc0-synthetic-enterprise-questionnaire-before.xlsx",
+      "sha256": "4a5bda57f8f8fde70306d9f843555f91a6c4286e4d81f98b7157715376671156",
+      "license": "CC0-1.0"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+Actual raw worksheet XML excerpts; protection hash/salt values omitted. No external workbook data is used.
+
+INPUT
+Summary_Scorecard -> xl/worksheets/sheet1.xml
+  sheetProtection: <sheetProtection algorithmName="SHA-512" hashValue="[synthetic value omitted]" saltValue="[synthetic value omitted]" spinCount="100000" sheet="1" objects="1" scenarios="1"/>
+  standard dataValidations: ABSENT
+  x14 dataValidations: ABSENT
+  B4 formula: COUNTIF(Security_Controls!C5:C14,"Yes")
+  B5 formula: COUNTIF(Security_Controls!C5:C14,"No")
+  B6 formula: COUNTIF(Security_Controls!C5:C14,"Not Applicable")
+Security_Controls -> xl/worksheets/sheet2.xml
+  sheetProtection: <sheetProtection algorithmName="SHA-512" hashValue="[synthetic value omitted]" saltValue="[synthetic value omitted]" spinCount="100000" sheet="1" objects="1" scenarios="1"/>
+  standard dataValidations: <dataValidations count="1"><dataValidation type="list" allowBlank="1" showInputMessage="1" showErrorMessage="1" sqref="C5:C14"><formula1>"Yes,No,Not Applicable"</formula1></dataValidation></dataValidations>
+  x14 dataValidations: ABSENT
+Dropdown_Lists -> xl/worksheets/sheet3.xml
+  sheetProtection: <sheetProtection algorithmName="SHA-512" hashValue="[synthetic value omitted]" saltValue="[synthetic value omitted]" spinCount="100000" sheet="1" objects="1" scenarios="1"/>
+  standard dataValidations: ABSENT
+  x14 dataValidations: ABSENT
+Chart parts: {"xl/charts/chart1.xml": "ea57645bf955eca54079b8a4814e3aa5d7b30f648767944378565459ab4bcbad"}
+Drawing parts: {"xl/drawings/drawing1.xml": "ac0f961d5734e7c52190e37804788d901848ef66a9150ed02a8601bb0927a45d"}
+
+OUTPUT
+Summary_Scorecard -> xl/worksheets/sheet1.xml
+  sheetProtection: <sheetProtection sheet="1" algorithmName="SHA-512" hashValue="[synthetic value omitted]" saltValue="[synthetic value omitted]" spinCount="100000" objects="1" scenarios="1"/>
+  standard dataValidations: ABSENT
+  x14 dataValidations: ABSENT
+  B4 formula: COUNTIF(Security_Controls!C5:C14,"Yes")
+  B5 formula: COUNTIF(Security_Controls!C5:C14,"No")
+  B6 formula: COUNTIF(Security_Controls!C5:C14,"Not Applicable")
+Security_Controls -> xl/worksheets/sheet2.xml
+  sheetProtection: <sheetProtection sheet="1" algorithmName="SHA-512" hashValue="[synthetic value omitted]" saltValue="[synthetic value omitted]" spinCount="100000" objects="1" scenarios="1"/>
+  standard dataValidations: <dataValidations count="2"><dataValidation type="list" allowBlank="1" showInputMessage="1" showErrorMessage="1" sqref="C10:C14"><formula1>&quot;Yes,No,Not Applicable&quot;</formula1></dataValidation><dataValidation type="list" allowBlank="1" showInputMessage="1" showErrorMessage="1" sqref="C5:C14"><formula1>&quot;Yes,No,Not Applicable&quot;</formula1></dataValidation></dataValidations>
+  x14 dataValidations: ABSENT
+Dropdown_Lists -> xl/worksheets/sheet3.xml
+  sheetProtection: <sheetProtection sheet="1" algorithmName="SHA-512" hashValue="[synthetic value omitted]" saltValue="[synthetic value omitted]" spinCount="100000" objects="1" scenarios="1"/>
+  standard dataValidations: ABSENT
+  x14 dataValidations: ABSENT
+Chart parts: {}
+Drawing parts: {}

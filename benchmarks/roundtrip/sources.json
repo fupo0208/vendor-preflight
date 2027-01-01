@@ -1,0 +1,51 @@
+{
+  "checkedUtc": "2027-01-01T16:54:50.610746+00:00",
+  "packages": {
+    "xlsx": {
+      "version": "0.20.3",
+      "license": "Apache-2.0",
+      "resolved": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+      "integrity": "sha512-oLDq3jw7AcLqKWH2AhCpVTZl8mf6X2YReP+Neh0SJUzV/BdZYjth94tG5toiMB1PPrYtxOCfaoUCkvtuH+3AJA==",
+      "installedLicenseSha256": "4d2a38ac35cda06a555c84074a819d413339cd3691b822cae50f8f322fe01f64"
+    },
+    "exceljs": {
+      "version": "4.4.0",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/exceljs/-/exceljs-4.4.0.tgz",
+      "integrity": "sha512-XctvKaEMaj1Ii9oDOqbW/6e1gXknSY4g/aLCDicOXqBE4M0nRWkUu0PTp++UPNzoFY12BNHMfs/VadKIS6llvg==",
+      "installedLicenseSha256": "2ed526b7e7c7681dc2347995b5036ddf73dc27d0539cdea59b6d4a72b63a57a0"
+    }
+  },
+  "sources": [
+    {
+      "purpose": "SheetJS recommended Node distribution",
+      "url": "https://docs.sheetjs.com/docs/getting-started/installation/nodejs/",
+      "httpStatus": 200,
+      "contentSha256": "6b017603bd7bab735ec01a1c54e76a411f1da870f195c79dc410fd637a1d0d1b"
+    },
+    {
+      "purpose": "SheetJS write API",
+      "url": "https://docs.sheetjs.com/docs/api/write-options/",
+      "httpStatus": 200,
+      "contentSha256": "d03affc6469958ef36beb1f4694504f10dc6aaa9c187468b2e47181c1f6efe64"
+    },
+    {
+      "purpose": "ExcelJS latest registry release",
+      "url": "https://registry.npmjs.org/exceljs/latest",
+      "httpStatus": 200,
+      "contentSha256": "3ab557c4f67eeffccd913a7ac1584dd5baea3ff5f51a51168fd6682296718c42"
+    },
+    {
+      "purpose": "ExcelJS versioned read/write documentation",
+      "url": "https://raw.githubusercontent.com/exceljs/exceljs/v4.4.0/README.md",
+      "httpStatus": 200,
+      "contentSha256": "b14a6a818034a1445a3d69a8584fa5f6f88f3a987dc2111e8acb776d901e12bd"
+    },
+    {
+      "purpose": "ExcelJS versioned license",
+      "url": "https://raw.githubusercontent.com/exceljs/exceljs/v4.4.0/LICENSE",
+      "httpStatus": 200,
+      "contentSha256": "2ed526b7e7c7681dc2347995b5036ddf73dc27d0539cdea59b6d4a72b63a57a0"
+    }
+  ]
+}
