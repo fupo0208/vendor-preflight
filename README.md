@@ -137,3 +137,9 @@ legal conclusions, security compliance or guaranteed confidentiality.
 MIT for the CLI/MCP code; the skill instructions state their own MIT-0 license.
 Dependency licenses and notices remain with their original modules. No
 third-party CAIQ, HECVAT or SIG questionnaire template is included.
+
+## Directory listing
+
+[View the Glama listing](https://glama.ai/mcp/servers/fupo0208/vendor-preflight) for source and directory metadata. The tools run locally over stdio; this project has no hosted HTTP MCP endpoint. A directory score is not a security certification.
+
+The [AI Catalog](.well-known/ai-catalog.json) describes this local server without advertising a remote endpoint. Its installation metadata remains in [server.json](server.json).
