@@ -1,0 +1,345 @@
+{
+  "tool": "vendor-preflight",
+  "version": "1.0.0",
+  "website": "https://vendorpreflight.com",
+  "filename": "synthetic-five-layer-residue.xlsx",
+  "checkedAt": "2027-01-01T16:50:22.742Z",
+  "mode": "OFFLINE_READ_ONLY",
+  "coverage": {
+    "blankAnswers": "mapped question rows only",
+    "dropdowns": "Populated non-formula cells with resolvable standard list rules; exact string matching.",
+    "oldNames": "Literal user-supplied text only",
+    "leakLayers": [
+      "Worksheet cells and sheet names (including hidden sheets, rows and columns)",
+      "Classic and threaded comments / authors",
+      "Print headers and footers",
+      "Document core, app and custom properties",
+      "Threaded-comment person records"
+    ],
+    "excluded": [
+      "Images and embedded objects",
+      "Formula evaluation and cached-formula accuracy",
+      "Evidence, contractual or legal checks",
+      "Excel rendering and repair checks"
+    ]
+  },
+  "findings": {
+    "blankAnswers": [],
+    "invalidDropdowns": [],
+    "uncheckedValidations": [],
+    "formulaCells": [],
+    "comments": [
+      {
+        "part": "xl/comments1.xml",
+        "cell": "C2"
+      },
+      {
+        "part": "xl/threadedComments/threadedComment1.xml",
+        "cell": "C3"
+      }
+    ],
+    "metadata": [
+      {
+        "part": "docProps/core.xml",
+        "kind": "creator"
+      },
+      {
+        "part": "docProps/core.xml",
+        "kind": "lastModifiedBy"
+      },
+      {
+        "part": "docProps/app.xml",
+        "kind": "Company"
+      },
+      {
+        "part": "docProps/custom.xml",
+        "kind": "custom-property"
+      },
+      {
+        "part": "xl/persons/person.xml",
+        "kind": "comment-person"
+      }
+    ],
+    "hiddenSheets": [
+      {
+        "sheet": "HiddenArchive",
+        "state": "hidden"
+      },
+      {
+        "sheet": "VeryHiddenArchive",
+        "state": "veryHidden"
+      }
+    ],
+    "hiddenRows": [],
+    "hiddenColumns": [],
+    "headersFooters": [
+      {
+        "sheet": "Questions",
+        "kind": "oddHeader"
+      },
+      {
+        "sheet": "Questions",
+        "kind": "oddFooter"
+      }
+    ],
+    "lockedAnswers": [],
+    "unwritableAnswers": [],
+    "oldNameMatches": [
+      "Questions![oddHeader]",
+      "Questions![oddFooter]",
+      "HiddenArchive!A1",
+      "VeryHiddenArchive!A1",
+      "xl/comments1.xml!C2",
+      "xl/comments1.xml [comment author]",
+      "xl/threadedComments/threadedComment1.xml!C3",
+      "docProps/core.xml [creator]",
+      "docProps/core.xml [lastModifiedBy]",
+      "docProps/custom.xml [custom-property]",
+      "xl/persons/person.xml [comment person]"
+    ],
+    "placeholderMatches": [],
+    "externalLinks": [],
+    "unsupportedParts": []
+  },
+  "summary": {
+    "sheets": 3,
+    "cells": 12,
+    "compressedBytes": 6735,
+    "expandedBytes": 10723,
+    "blankAnswers": 0,
+    "invalidDropdowns": 0,
+    "uncheckedValidations": 0,
+    "formulaCells": 0,
+    "comments": 2,
+    "metadata": 5,
+    "hiddenSheets": 2,
+    "hiddenRows": 0,
+    "hiddenColumns": 0,
+    "headersFooters": 2,
+    "lockedAnswers": 0,
+    "unwritableAnswers": 0,
+    "oldNameMatches": 11,
+    "placeholderMatches": 0,
+    "externalLinks": 0,
+    "unsupportedParts": 0
+  },
+  "mapping": {
+    "sheet": "Questions",
+    "questionColumn": "B",
+    "answerColumn": "C",
+    "firstRow": 2,
+    "lastRow": 3,
+    "questionRows": 2
+  },
+  "structure": [
+    {
+      "sheet": "Questions",
+      "visibility": "visible",
+      "sheetProtection": null,
+      "protectionActive": false,
+      "passwordHashVerification": "NOT_PERFORMED; attributes reported without cracking or validating passwords",
+      "formulaRanges": [],
+      "mergedRanges": [],
+      "rowStyleDefaults": [],
+      "columnStyleDefaults": [],
+      "listedCoordinates": [
+        {
+          "address": "A1",
+          "styleIndex": 0,
+          "styleSource": "default",
+          "locked": true,
+          "writable": true,
+          "reason": "WRITABLE",
+          "formulaRange": null,
+          "mergedRange": null
+        },
+        {
+          "address": "B1",
+          "styleIndex": 0,
+          "styleSource": "default",
+          "locked": true,
+          "writable": true,
+          "reason": "WRITABLE",
+          "formulaRange": null,
+          "mergedRange": null
+        },
+        {
+          "address": "C1",
+          "styleIndex": 0,
+          "styleSource": "default",
+          "locked": true,
+          "writable": true,
+          "reason": "WRITABLE",
+          "formulaRange": null,
+          "mergedRange": null
+        },
+        {
+          "address": "A2",
+          "styleIndex": 0,
+          "styleSource": "default",
+          "locked": true,
+          "writable": true,
+          "reason": "WRITABLE",
+          "formulaRange": null,
+          "mergedRange": null
+        },
+        {
+          "address": "B2",
+          "styleIndex": 0,
+          "styleSource": "default",
+          "locked": true,
+          "writable": true,
+          "reason": "WRITABLE",
+          "formulaRange": null,
+          "mergedRange": null
+        },
+        {
+          "address": "C2",
+          "styleIndex": 0,
+          "styleSource": "default",
+          "locked": true,
+          "writable": true,
+          "reason": "WRITABLE",
+          "formulaRange": null,
+          "mergedRange": null
+        },
+        {
+          "address": "A3",
+          "styleIndex": 0,
+          "styleSource": "default",
+          "locked": true,
+          "writable": true,
+          "reason": "WRITABLE",
+          "formulaRange": null,
+          "mergedRange": null
+        },
+        {
+          "address": "B3",
+          "styleIndex": 0,
+          "styleSource": "default",
+          "locked": true,
+          "writable": true,
+          "reason": "WRITABLE",
+          "formulaRange": null,
+          "mergedRange": null
+        },
+        {
+          "address": "C3",
+          "styleIndex": 0,
+          "styleSource": "default",
+          "locked": true,
+          "writable": true,
+          "reason": "WRITABLE",
+          "formulaRange": null,
+          "mergedRange": null
+        },
+        {
+          "address": "B4",
+          "styleIndex": 0,
+          "styleSource": "default",
+          "locked": true,
+          "writable": true,
+          "reason": "WRITABLE",
+          "formulaRange": null,
+          "mergedRange": null
+        }
+      ],
+      "observedCoordinateCount": 10,
+      "observedWritableCount": 10,
+      "omittedCoordinateCount": 0,
+      "coordinateCoverage": "OBSERVED_AND_MAPPED_ONLY: uninstantiated blank grid not enumerated",
+      "uncheckedStructures": [],
+      "dropdowns": []
+    },
+    {
+      "sheet": "HiddenArchive",
+      "visibility": "hidden",
+      "sheetProtection": null,
+      "protectionActive": false,
+      "passwordHashVerification": "NOT_PERFORMED; attributes reported without cracking or validating passwords",
+      "formulaRanges": [],
+      "mergedRanges": [],
+      "rowStyleDefaults": [],
+      "columnStyleDefaults": [],
+      "listedCoordinates": [
+        {
+          "address": "A1",
+          "styleIndex": 0,
+          "styleSource": "default",
+          "locked": true,
+          "writable": true,
+          "reason": "WRITABLE",
+          "formulaRange": null,
+          "mergedRange": null
+        }
+      ],
+      "observedCoordinateCount": 1,
+      "observedWritableCount": 1,
+      "omittedCoordinateCount": 0,
+      "coordinateCoverage": "OBSERVED_AND_MAPPED_ONLY: uninstantiated blank grid not enumerated",
+      "uncheckedStructures": [],
+      "dropdowns": []
+    },
+    {
+      "sheet": "VeryHiddenArchive",
+      "visibility": "veryHidden",
+      "sheetProtection": null,
+      "protectionActive": false,
+      "passwordHashVerification": "NOT_PERFORMED; attributes reported without cracking or validating passwords",
+      "formulaRanges": [],
+      "mergedRanges": [],
+      "rowStyleDefaults": [],
+      "columnStyleDefaults": [],
+      "listedCoordinates": [
+        {
+          "address": "A1",
+          "styleIndex": 0,
+          "styleSource": "default",
+          "locked": true,
+          "writable": true,
+          "reason": "WRITABLE",
+          "formulaRange": null,
+          "mergedRange": null
+        }
+      ],
+      "observedCoordinateCount": 1,
+      "observedWritableCount": 1,
+      "omittedCoordinateCount": 0,
+      "coordinateCoverage": "OBSERVED_AND_MAPPED_ONLY: uninstantiated blank grid not enumerated",
+      "uncheckedStructures": [],
+      "dropdowns": []
+    }
+  ],
+  "hygiene": {
+    "score": 20,
+    "grade": "F",
+    "method": "Deterministic presence-based heuristic, not a probability, safety certificate, security score or compliance result",
+    "deductions": [
+      {
+        "category": "oldNameMatches",
+        "points": 45,
+        "reason": "A supplied prior-customer phrase remains",
+        "count": 11
+      },
+      {
+        "category": "comments",
+        "points": 20,
+        "reason": "Classic or threaded comments remain",
+        "count": 2
+      },
+      {
+        "category": "hiddenSheets",
+        "points": 10,
+        "reason": "Hidden or veryHidden worksheets remain",
+        "count": 2
+      },
+      {
+        "category": "metadata",
+        "points": 5,
+        "reason": "Author, organization, custom or comment-person metadata exists",
+        "count": 5
+      }
+    ]
+  },
+  "note": "Read-only indicators, not a certification that a workbook is safe to send. Raw cell values, metadata values and search phrases are omitted; resolved dropdown options and protection attributes are intentionally returned. File/sheet names and options can contain customer information. Keep reports local and review output before sharing with an MCP host."
+}

@@ -1,0 +1,6 @@
+These five binary fixtures and public-cli-expected.json are copied unchanged from the public fupo0208/vendor-preflight repository in the provided public cleanroom snapshot.
+Source: https://github.com/fupo0208/vendor-preflight/tree/main/benchmarks
+License: CC0-1.0 (public synthetic benchmark data, not real customer documents).
+https://creativecommons.org/publicdomain/zero/1.0/
+The software is separately MIT licensed; see ../../LICENSE.
+No private production files, credentials or customer material were used.

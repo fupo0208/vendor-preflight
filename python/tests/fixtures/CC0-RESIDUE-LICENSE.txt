@@ -1,0 +1,20 @@
+SPDX-License-Identifier: CC0-1.0
+
+To the extent possible under law, VendorPreflight contributors have waived all
+copyright and related or neighboring rights to the original synthetic fixture
+and generated evidence data in this directory:
+
+- synthetic-five-layer-residue.xlsx
+- cli-report.json
+- verification.json
+- SHA256SUMS
+
+These materials are provided under CC0 1.0 Universal, without warranty.
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+All names, answers, comments and metadata in the fixture are synthetic. No
+third-party customer workbook or proprietary questionnaire template was used.
+
+This dedication does not change the licenses of generate.mjs, README.md, the
+CLI/MCP code, or bundled dependencies. Code and documentation use the repository
+MIT license; dependencies retain their upstream licenses.

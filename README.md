@@ -57,8 +57,8 @@ screenshots: an Excel pair and a controlled bilingual Word table pair.
 
 See [sample provenance and SHA-256](benchmarks/samples/provenance.json),
 [checksums](benchmarks/samples/SHA256SUMS) and the [CC0 dedication](benchmarks/samples/LICENSE).
-The local CLI/MCP inspects `.xlsx`; these Word files demonstrate the separate
-hosted controlled-table workflow and do not add Word support to the CLI.
+The published Node.js CLI/MCP inspects `.xlsx`; these Word files demonstrate the
+separate hosted controlled-table workflow and do not add Word support to the Node.js CLI.
 
 - [SheetJS / ExcelJS XML round-trip evidence](benchmarks/roundtrip/): pinned
   versions, the exact read/write commands, and measured changes to sheet locks,
@@ -218,3 +218,29 @@ or replace the `mcp-v0.1.0` Release asset and checksum above.
 [View the Glama listing](https://glama.ai/mcp/servers/fupo0208/vendor-preflight) for source and directory metadata. The tools run locally over stdio; this project has no hosted HTTP MCP endpoint. A directory score is not a security certification.
 
 The [AI Catalog](.well-known/ai-catalog.json) describes this local server without advertising a remote endpoint. Its installation metadata remains in [server.json](server.json).
+
+
+## Python package
+
+The separate [Python package](python/) adds offline, read-only `.xlsx` and
+controlled `.docx` diagnostics, plus supplied-text English MSA notice comparison.
+It uses the Python standard library only and returns the distinct `python-1`
+JSON schema or a compact terminal table. It makes no network requests, uploads,
+model calls or original-file edits.
+
+```sh
+python -m pip install vendor-preflight
+vendor-preflight questionnaire.xlsx --old-name "Former customer" --json
+vendor-preflight report.docx --json
+vendor-preflight compare-msa AGREEMENT.txt QUESTIONS.txt --json
+```
+
+Requires Python 3.10+; secure local-file commands require supported POSIX file
+operations. [The Python README](python/README.md) documents local-wheel
+installation, coverage, privacy, explicit XLSX mapping and resource limits.
+Unicode structure and literal-phrase checks cover EN/JA/DE/FR/KO/PT/ES/AR text;
+this is not a claim of multilingual semantic understanding. MSA rules are English
+only. The separate hosted eight-language, two-pass multimodal evidence and
+supported original-file export workflow is described there with its upload
+boundary. This Python addition does not republish either npm package or replace
+the existing MCP release asset.
