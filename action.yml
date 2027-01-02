@@ -1,0 +1,60 @@
+name: VendorPreflight read-only workbook check
+description: Inspect a local XLSX in a pull-request workflow without uploads, models, or workbook changes. Requires Node.js 22+; blank-answer coverage needs CLI mapping and is not assessed by this wrapper.
+author: VendorPreflight
+branding:
+  icon: file-text
+  color: blue
+inputs:
+  workbook:
+    description: Path to an XLSX file inside GITHUB_WORKSPACE.
+    required: true
+  fail-on-warnings:
+    description: Fail the step when the existing CLI reports review warnings (exit 2).
+    required: false
+    default: 'true'
+outputs:
+  report-path:
+    description: Private JSON report in RUNNER_TEMP; not uploaded automatically.
+    value: ${{ steps.inspect.outputs.report-path }}
+  exit-code:
+    description: Existing CLI result (0 clean, 2 review warnings, 1 inspection error).
+    value: ${{ steps.inspect.outputs.exit-code }}
+runs:
+  using: composite
+  steps:
+    - name: Inspect local workbook without changing it
+      id: inspect
+      shell: bash
+      env:
+        VP_WORKBOOK: ${{ inputs.workbook }}
+        VP_FAIL_ON_WARNINGS: ${{ inputs.fail-on-warnings }}
+      run: |
+        set -euo pipefail
+        node --input-type=module <<'NODE'
+        import fs from 'node:fs';
+        import path from 'node:path';
+        import crypto from 'node:crypto';
+        import { spawnSync } from 'node:child_process';
+        if (Number(process.versions.node.split('.')[0]) < 22) throw Error('Use Node.js 22 or newer on the runner.');
+        if (!['true', 'false'].includes(process.env.VP_FAIL_ON_WARNINGS)) throw Error('fail-on-warnings must be true or false.');
+        const workspace = fs.realpathSync(process.env.GITHUB_WORKSPACE);
+        if (!process.env.VP_WORKBOOK) throw Error('workbook is required.');
+        const file = fs.realpathSync(path.resolve(workspace, process.env.VP_WORKBOOK));
+        const relative = path.relative(workspace, file);
+        if (relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative)) throw Error('Workbook must stay inside GITHUB_WORKSPACE, including symlinks.');
+        const sha = () => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+        const before = sha();
+        const result = spawnSync(process.execPath, [path.join(process.env.GITHUB_ACTION_PATH, 'vendor-preflight/bin/vendor-preflight.mjs'), file, '--json'], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
+        if (sha() !== before) throw Error('Input workbook changed unexpectedly.');
+        const status = result.status;
+        fs.appendFileSync(process.env.GITHUB_OUTPUT, `exit-code=${[0, 2].includes(status) ? status : 1}\n`);
+        if (![0, 2].includes(status)) throw Error('The local CLI could not inspect this workbook.');
+        JSON.parse(result.stdout);
+        const folder = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP, 'vendor-preflight-'));
+        fs.chmodSync(folder, 0o700);
+        const report = path.join(folder, 'report.json');
+        fs.writeFileSync(report, result.stdout, { flag: 'wx', mode: 0o600 });
+        fs.appendFileSync(process.env.GITHUB_OUTPUT, `report-path=${report}\n`);
+        console.log(`Read-only check finished; CLI exit ${status}. Report remains in runner temporary storage.`);
+        if (status === 2 && process.env.VP_FAIL_ON_WARNINGS === 'true') process.exitCode = 1;
+        NODE
